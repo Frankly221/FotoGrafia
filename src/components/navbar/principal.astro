@@ -1,0 +1,39 @@
+<nav
+    id="navbar"
+    class="fixed top-0 w-full z-50 bg-slate-900/70 backdrop-blur-md border-b border-white/10 p-4 flex justify-center transition-transform duration-300"
+>
+    <ul class="flex gap-4 text-white items-center">
+        <li class="border border-blue-500"><a href="/">Home</a></li>
+        <li class="border border-blue-500"><a href="/about">Servicio 01</a></li>
+        <li class="border border-blue-500"><a href="/about">Servicio 02</a></li>
+        <li class="border border-blue-500"><a href="/about">Servicio 03</a></li>
+        <li>
+            <img src="/fotos/unnamed.png" class="w-20 h-20" alt="Logo" />
+        </li>
+        <li class="border border-blue-500"><a href="/contact">Contact</a></li>
+        <li class="border border-blue-500"><a href="/about">Servicio 04</a></li>
+        <li class="border border-blue-500"><a href="/about">Servicio 05</a></li>
+        <li class="border border-blue-500"><a href="/about">Servicio 06</a></li>
+    </ul>
+</nav>
+
+<script>
+    let prevScrollPos = window.scrollY;
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+        const currentScrollPos = window.scrollY;
+
+        if (!navbar) return; // Protección por si el navbar no renderiza
+
+        if (prevScrollPos > currentScrollPos) {
+            // Usuario hace scroll hacia ARRIBA -> Mostrar navbar
+            navbar.classList.remove("-translate-y-full");
+        } else {
+            // Usuario hace scroll hacia ABAJO -> Ocultar navbar
+            navbar.classList.add("-translate-y-full");
+        }
+
+        prevScrollPos = currentScrollPos;
+    });
+</script>

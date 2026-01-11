@@ -1,0 +1,27 @@
+---
+// src/components/LoopVideo.astro
+const {
+    class: className = "",
+    autoplay = true,
+    loop = true,
+    muted = true,
+    playsinline = true,
+    controls = false,
+    preload = "metadata",
+} = Astro.props;
+---
+
+<video
+    class={`${className} fixed top-0 left-0 w-full h-full object-cover -z-10`}
+    {autoplay}
+    {loop}
+    {muted}
+    playsinline={playsinline}
+    {controls}
+    preload={preload}
+    poster="/fotos/fotoChica.jpg"
+>
+    <source src="/videos/videoChica.webm" type="video/webm" />
+    <source src="/videos/videoChica.mp4" type="video/mp4" />
+    Tu navegador no soporta video HTML5.
+</video>
