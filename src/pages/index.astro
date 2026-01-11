@@ -23,21 +23,9 @@ import LoopVideo from "../content/Video/LoopVideo.astro";
 		</section>
 	</div>
 	<div id="hero-key2" class="fixed top-0 w-full h-screen"></div>
-	<div
-		id="roma"
-		class="absolute w-[25vw] h-[50vh] bottom-[-200px] right-[-80px]"
-	>
-	</div>
-	<div
-		id="roma2"
-		class="absolute w-[25vw] h-[50vh] bottom-[-200px] right-[-80px]"
-	>
-	</div>
-	<div
-		id="roma3"
-		class="absolute w-[25vw] h-[50vh] bottom-[-200px] right-[-80px]"
-	>
-	</div>
+	<div id="roma" class="absolute bottom-[-200px] right-[-100px]"></div>
+	<div id="roma2" class="absolute bottom-[-200px] right-[-80px]"></div>
+	<div id="roma3" class="absolute bottom-[-200px] right-[-80px]"></div>
 </Layout>
 
 <style>
@@ -61,6 +49,8 @@ import LoopVideo from "../content/Video/LoopVideo.astro";
 	#roma {
 		background-image: url("/fotos/fotoChica.jpg");
 		background-size: 50vh;
+		height: clamp(50vh, 25%, 40vh);
+		width: clamp(25vw, 25%, 40vw);
 		opacity: 0;
 		z-index: -20;
 		object-fit: fill;
@@ -68,6 +58,8 @@ import LoopVideo from "../content/Video/LoopVideo.astro";
 	#roma2 {
 		background-image: url("/fotos/boda.jpg");
 		background-size: 50vh;
+		height: clamp(50vh, 25%, 40vh);
+		width: clamp(25vw, 25%, 40vw);
 		opacity: 0;
 		z-index: -20;
 		object-fit: fill;
@@ -75,6 +67,8 @@ import LoopVideo from "../content/Video/LoopVideo.astro";
 	#roma3 {
 		background-image: url("/fotos/fotoChica.jpg");
 		background-size: 50vh;
+		height: clamp(50vh, 25%, 40vh);
+		width: clamp(25vw, 25%, 40vw);
 		opacity: 0;
 		z-index: -20;
 		object-fit: fill;
@@ -92,14 +86,18 @@ import LoopVideo from "../content/Video/LoopVideo.astro";
 			scrub: 1,
 		},
 	});
-	tl.to("#hero-key", {
-		duration: 1,
-		scale: 1,
-	});
+	tl.to(
+		"#hero-key",
+		{
+			duration: 1,
+			scale: 1,
+		},
+		1,
+	);
 	tl.to(
 		"#hero-key-logo",
 		{
-			duration: 0.5,
+			duration: 1,
 			opacity: 0,
 		},
 		"<",
@@ -109,17 +107,17 @@ import LoopVideo from "../content/Video/LoopVideo.astro";
 		{
 			maskSize: "clamp(30vh, 25%, 40vh)",
 			background: "black",
-			duration: 0.5,
+			duration: 4,
 		},
-		0.1,
+		2,
 	);
 	tl.to(
 		"#hero-key",
 		{
 			opacity: 0,
-			duration: 0.5,
+			duration: 2.5,
 		},
-		0.4,
+		3,
 	);
 	tl.to(
 		"#hero-key2",
@@ -128,33 +126,34 @@ import LoopVideo from "../content/Video/LoopVideo.astro";
 			position: "fixed",
 			duration: 0,
 		},
-		0.1,
+		2,
 	);
-	tl.to(
-		"#logo-mask",
-		{
-			duration: 0.1,
-			zIndex: 1,
-		},
-		0.4,
-	);
+	// tl.to(
+	// 	"#logo-mask",
+	// 	{
+	// 		duration: 0.1,
+	// 		zIndex: 1,
+	// 	},
+	// 	4,
+	// );
 	tl.to(
 		"#hero-key2",
 		{
 			opacity: 0,
 			backgroundImage: "white",
-			duration: 0.5,
+			duration: 3,
 		},
-		0.4,
+		5,
 	);
 	tl.to(
 		"#roma",
 		{
 			opacity: 1,
-			duration: 0.2,
+			duration: 5,
 			position: "fixed",
+			x: -100,
 		},
-		1,
+		5,
 	);
 	tl.to(
 		"#roma",
@@ -166,16 +165,34 @@ import LoopVideo from "../content/Video/LoopVideo.astro";
 			xPercent: -50,
 			yPercent: -50,
 		},
-		2,
+		6,
 	);
 	tl.to(
 		"#roma",
 		{
-			duration: 1,
+			duration: 0.5,
 			display: "flex",
 			top: 0,
 			left: 0,
 		},
-		3,
+		8,
+	);
+	tl.to(
+		"#roma2",
+		{
+			opacity: 1,
+			duration: 1,
+			position: "fixed",
+			x: -100,
+		},
+		6,
+	);
+	tl.to(
+		"#logo-mask",
+		{
+			opacity: 0,
+			duration: 1,
+		},
+		6,
 	);
 </script>
