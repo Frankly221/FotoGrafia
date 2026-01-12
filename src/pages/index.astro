@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/navbar/principal.astro";
 import LoopVideo from "../content/Video/LoopVideo.astro";
+import SegundoVideo from "../content/Video/SegundoVideo.astro";
 ---
 
 <Layout>
@@ -18,14 +19,15 @@ import LoopVideo from "../content/Video/LoopVideo.astro";
 					alt=""
 					class="absolute w-full h-full object-cover"
 				/>
-				<LoopVideo />
+				<LoopVideo /> 
 			</picture>
 		</section>
 	</div>
 	<div id="hero-key2" class="fixed top-0 w-full h-screen"></div>
-	<div id="roma" class="absolute bottom-[-200px] right-[-100px]"></div>
-	<div id="roma2" class="absolute bottom-[-200px] right-[-80px]"></div>
-	<div id="roma3" class="absolute bottom-[-200px] right-[-80px]"></div>
+	<div id="roma" class="absolute bottom-[0px] right-[0px]"></div>
+	<div id="roma2" class="absolute bottom-[0px] right-[0px]"></div>
+	<div id="roma3" class="absolute bottom-[0px] right-[0px]"></div>
+	<SegundoVideo />
 </Layout>
 
 <style>
@@ -139,54 +141,46 @@ import LoopVideo from "../content/Video/LoopVideo.astro";
 	tl.to(
 		"#hero-key2",
 		{
-			opacity: 0,
+			opacity: 0.2,
 			backgroundImage: "white",
 			duration: 3,
 		},
 		5,
 	);
-	tl.to(
-		"#roma",
-		{
-			opacity: 1,
-			duration: 5,
-			position: "fixed",
-			x: -100,
-		},
-		5,
-	);
-	tl.to(
-		"#roma",
-		{
-			duration: 1,
-			display: "flex",
-			top: "50%",
-			left: "50%",
-			xPercent: -50,
-			yPercent: -50,
-		},
-		6,
-	);
-	tl.to(
-		"#roma",
-		{
-			duration: 0.5,
-			display: "flex",
-			top: 0,
-			left: 0,
-		},
-		8,
-	);
-	tl.to(
-		"#roma2",
-		{
-			opacity: 1,
-			duration: 1,
-			position: "fixed",
-			x: -100,
-		},
-		6,
-	);
+	// Diagonal Carousel for Roma images
+	const romas = ["#roma", "#roma2", "#roma3"];
+	romas.forEach((roma, i) => {
+		const startTime = 5 + i * 2;
+		tl.to(
+			roma,
+			{
+				position: "fixed",
+				opacity: 1,
+				duration: 1,
+				zIndex: 20 + i,
+			},
+			startTime,
+		);
+		tl.to(
+			roma,
+			{
+				top: "15%",
+				left: "15%",
+				duration: 4,
+				ease: "power1.inOut",
+			},
+			startTime,
+		);
+		tl.to(
+			roma,
+			{
+				opacity: 0,
+				duration: 1,
+			},
+			startTime + 3,
+		);
+	});
+
 	tl.to(
 		"#logo-mask",
 		{
