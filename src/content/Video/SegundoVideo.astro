@@ -2,15 +2,15 @@
 const { class: className = "" } = Astro.props;
 ---
 
-<div class={`video-container h-[200vh] w-full z-20 ${className}`}>
+
     <video
-        class="video-scroll w-full h-screen object-cover sticky top-0"
-        src="/videos/segunda.mp4"
+        class="video-scroll w-full h-[100vh] object-cover sticky top-0"
+        src="/videos/0111.mp4"
         muted
         playsinline
         webkit-playsinline
         preload="auto"></video>
-</div>
+
 
 <script>
     import { gsap } from "gsap";
@@ -18,26 +18,42 @@ const { class: className = "" } = Astro.props;
 
     gsap.registerPlugin(ScrollTrigger);
 
+    // 1. Tipamos la selección (opcional pero recomendado)
     const videos = document.querySelectorAll(".video-scroll");
 
-    videos.forEach((video) => {
-        // Asegurarnos de que sea un HTMLVideoElement para TS
-        if (!(video instanceof HTMLVideoElement)) return;
-
+    // 2. AQUI ESTÁ LA SOLUCIÓN: Agregamos ": HTMLVideoElement" al argumento
+    const setupVideoScroll = (video: HTMLVideoElement) => {
         const container = video.parentElement;
 
-        video.addEventListener("loadedmetadata", () => {
-            gsap.to(video, {
-                currentTime: video.duration || 1,
-                ease: "none",
-                scrollTrigger: {
-                    trigger: container,
-                    start: "top top",
-                    end: "bottom bottom",
-                    scrub: true,
-                    // markers: true, // Descomenta para ver los marcadores de debug
-                },
-            });
+        // Validación de nulidad para TypeScript
+        if (!container) return;
+
+        // Si video.duration es NaN o 0, usamos un fallback
+        const duration =
+            video.duration && !isNaN(video.duration) ? video.duration : 5;
+
+        gsap.to(video, {
+            currentTime: duration,
+            ease: "none",
+            scrollTrigger: {
+                trigger: "#intro-wrapper",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 1,
+            },
         });
+    };
+
+    videos.forEach((video) => {
+        // Type Guard: Aseguramos a TS que esto es un video antes de pasarlo
+        if (!(video instanceof HTMLVideoElement)) return;
+
+        if (video.readyState >= 1) {
+            setupVideoScroll(video);
+        } else {
+            video.addEventListener("loadedmetadata", () =>
+                setupVideoScroll(video),
+            );
+        }
     });
 </script>

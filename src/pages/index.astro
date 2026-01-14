@@ -19,7 +19,7 @@ import SegundoVideo from "../content/Video/SegundoVideo.astro";
 					alt=""
 					class="absolute w-full h-full object-cover"
 				/>
-				<LoopVideo /> 
+				<LoopVideo />
 			</picture>
 		</section>
 	</div>
@@ -27,7 +27,9 @@ import SegundoVideo from "../content/Video/SegundoVideo.astro";
 	<div id="roma" class="absolute bottom-[0px] right-[0px]"></div>
 	<div id="roma2" class="absolute bottom-[0px] right-[0px]"></div>
 	<div id="roma3" class="absolute bottom-[0px] right-[0px]"></div>
-	<SegundoVideo />
+	<div id="intro-wrapper" class="h-[5000px] w-full z-20">
+		<SegundoVideo />
+	</div>
 </Layout>
 
 <style>
@@ -74,6 +76,12 @@ import SegundoVideo from "../content/Video/SegundoVideo.astro";
 		opacity: 0;
 		z-index: -20;
 		object-fit: fill;
+	}
+	#intro-wrapper {
+		opacity: 0;
+		position: absolute;
+		top: 0;
+		left: 0;
 	}
 </style>
 
@@ -130,14 +138,6 @@ import SegundoVideo from "../content/Video/SegundoVideo.astro";
 		},
 		2,
 	);
-	// tl.to(
-	// 	"#logo-mask",
-	// 	{
-	// 		duration: 0.1,
-	// 		zIndex: 1,
-	// 	},
-	// 	4,
-	// );
 	tl.to(
 		"#hero-key2",
 		{
@@ -188,5 +188,13 @@ import SegundoVideo from "../content/Video/SegundoVideo.astro";
 			duration: 1,
 		},
 		6,
+	);
+	tl.to(
+		"#intro-wrapper",
+		{
+			opacity: 1,
+			duration: 2,
+		},
+		12,
 	);
 </script>

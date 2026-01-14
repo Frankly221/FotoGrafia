@@ -6,6 +6,49 @@
         <title>Document</title>
     </head>
     <body>
-        <h1>About</h1>
+        <div
+            class="video-container fixed top-0 left-0 w-[100%] h-[100%] z-[-1] overflow-hidden"
+        >
+            <video
+                src="/videos/salida_intra.mp4"
+                id="bg-video"
+                muted
+                playsinline
+                preload="auto"
+                class="w-full h-full object-cover"></video>
+        </div>
+
+        <div class="scroll-spacer h-1250 w-full"></div>
+
+        <script>
+            import { gsap } from "gsap";
+            import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            const video = document.getElementById("bg-video") as HTMLVideoElement;
+
+            if (video) {
+                video.load();
+                
+                video.addEventListener("loadedmetadata", () => {
+                    console.log("Video duration:", video.duration);
+                    video.pause();
+                    video.currentTime = 0;
+
+                    gsap.to(video, {
+                        currentTime: 5,
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: "body",
+                            start: "top top",
+                            end: "bottom bottom",
+                            scrub: 1,
+                            markers: true,
+                        },
+                    });
+                });
+            }
+        </script>
     </body>
 </html>
